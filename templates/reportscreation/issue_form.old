@@ -1,0 +1,44 @@
+{% extends "base.html" %} {% block content %}
+<div class="card shadow-sm">
+  <div class="card-header bg-primary text-white">
+    <h5 class="mb-0">Issue Report: {{ template_id }}</h5>
+  </div>
+  <div class="card-body">
+    <form
+      hx-post="/reports/{{ template_id }}/issue"
+      hx-ext="json-enc"
+      hx-headers='{"Content-Type":"application/json"}'
+      hx-target="#content"
+      id="reportForm"
+    >
+      <div class="mb-3">
+        <label class="form-label">Select Output Format</label>
+        <select name="report_output_format" class="form-select">
+          <option value="PDF">PDF Only</option>
+          <option value="OPENOFFICE">OpenOffice Only</option>
+          <option value="PDF+OPENOFFICE" selected>PDF & OpenOffice</option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Report Data (JSON Variables)</label>
+        <div class="form-text mb-2">
+          Edit the JSON below to customize the report content.
+        </div>
+        <textarea
+          name="report_data"
+          class="form-control font-monospace"
+          rows="12"
+        ></textarea>
+      </div>
+
+      <div class="d-flex justify-content-end gap-2">
+        <a href="/reportsdefinition/" class="btn btn-light border">Cancel</a>
+        <button type="submit" class="btn btn-success">
+          <i class="bi bi- lightning-charge-fill me-1"></i> Generate Report
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

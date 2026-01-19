@@ -1,0 +1,36 @@
+<tr id="report-{{ report.report_template_id }}" class="fade-in">
+  <td>
+    <span class="badge bg-light text-dark"
+      >{{ report.report_template_id }}</span
+    >
+  </td>
+  <td class="fw-bold text-primary">{{ report.template_file_type }}</td>
+  <td><i class="bi bi-filetype-json me-1"></i> {{ report.template_file }}</td>
+  <td>{{ report.creation_date }}</td>
+  <td>{{ report.updated_date }}</td>
+  <td class="text-end">
+    <a
+      class="btn btn-sm btn-outline-success border me-1"
+      href="/reports/{{ report.report_template_id }}/requests"
+    >
+      <i class="bi bi-eyedropper"></i>
+    </a>
+    <button
+      class="btn btn-sm btn-light border me-1"
+      hx-get="/reportsdefinition/{{ report.report_template_id }}/edit"
+      hx-target="#modals-here"
+    >
+      <i class="bi bi-pencil"></i>
+    </button>
+
+    <button
+      class="btn btn-sm btn-outline-danger"
+      hx-delete="/reportsdefinition/{{ report.report_template_id }}"
+      hx-confirm="Are you sure you want to delete this?"
+      hx-target="#report-{{ report.report_template_id }}"
+      hx-swap="outerHTML"
+    >
+      <i class="bi bi-trash"></i>
+    </button>
+  </td>
+</tr>

@@ -1,0 +1,43 @@
+<div class="modal fade shadow" id="create_modal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <form
+        hx-post="/reportsdefinition/"
+        hx-encoding="multipart/form-data"
+        hx-target="#report-table-body"
+        hx-swap="beforeend"
+      >
+        <div class="modal-header">
+          <h5 class="modal-title">New Report Definition</h5>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+          ></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label">Template File (.odf)</label>
+            <input type="file" name="file" class="form-control" required />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            data-bs-dismiss="modal"
+          >
+            Cancel
+          </button>
+          <button type="submit" class="btn btn-primary" data-bs-dismiss="modal">
+            Upload & Save
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <script>
+    var myModal = new bootstrap.Modal(document.getElementById("create_modal"));
+    myModal.show();
+  </script>
+</div>

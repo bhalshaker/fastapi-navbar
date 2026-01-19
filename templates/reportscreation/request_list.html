@@ -1,0 +1,67 @@
+{% extends "base.html" %} {% block title %}Issued Reports{% endblock %} {% block
+content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h3>
+    Issued Reports for Template:
+    <small class="text-muted">{{ template_id }}</small>
+  </h3>
+  <a href="/reports/{{ template_id }}/issue" class="btn btn-primary"
+    >Issue New</a
+  >
+</div>
+
+<div class="card shadow-sm">
+  <table class="table table-hover align-middle mb-0">
+    <thead class="table-light">
+      <tr>
+        <th>Request ID</th>
+        <th>Status</th>
+        <th>Created</th>
+        <th class="text-end">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for report in reports %}
+      <tr>
+        <td><code>{{ report.report_request_id }}</code></td>
+        <td>
+          {% if report.processing_status|upper == 'SUCCESSFUL' %}
+          <span class="badge bg-success">{{report.processing_status}}</span>
+          {% elif report.processing_status|upper == 'FAILED' %}
+          <span class="badge bg-danger">{{report.processing_status}}</span>
+          {% else %}
+          <span class="badge bg-warning text-dark"
+            >{{report.processing_status}}</span
+          >
+          {% endif %}
+        </td>
+        <td>{{ report.request_date }}</td>
+        <td class="text-end">
+          {% if report.processing_status|upper == 'SUCCESSFUL' and 'PDF' in
+          report.report_output_format %}
+          <a
+            class="btn btn-sm btn-outline-secondary"
+            href="{{ report_output }}/{{ report.report_request_id }}.pdf"
+            target="_blank"
+          >
+            <i class="bi bi-file-pdf-fill"></i>
+          </a>
+
+          {% endif %} {% if report.processing_status|upper == 'SUCCESSFUL' and
+          'OPENOFFICE' in report.report_output_format %}
+          <a
+            class="btn btn-sm btn-outline-secondary"
+            href="{{ report_output }}/{{ report.report_request_id }}.odt"
+            target="_blank"
+          >
+            <i class="bi bi-file-earmark-richtext"></i>
+          </a>
+
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

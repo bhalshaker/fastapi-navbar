@@ -1,0 +1,31 @@
+<tr id="report-{{ report.id }}" class="fade-in">
+  <td><span class="badge bg-light text-dark">{{ report.id }}</span></td>
+  <td class="fw-bold text-primary">{{ report.name }}</td>
+  <td><i class="bi bi-filetype-json me-1"></i> {{ report.filename }}</td>
+  <td>{{ report.updated_at }}</td>
+  <td class="text-end">
+    <div
+      class="htmx-indicator spinner-border spinner-border-sm text-primary me-2"
+      role="status"
+    ></div>
+
+    <button
+      class="btn btn-sm btn-light border me-1"
+      hx-get="/reports/{{ report.id }}/edit"
+      hx-target="#modals-here"
+    >
+      <i class="bi bi-pencil"></i>
+    </button>
+
+    <button
+      class="btn btn-sm btn-outline-danger"
+      hx-delete="/reports/{{ report.id }}"
+      hx-confirm="Confirm deletion from external server?"
+      hx-target="#report-{{ report.id }}"
+      hx-swap="outerHTML"
+      hx-indicator="closest tr .htmx-indicator"
+    >
+      <i class="bi bi-trash"></i>
+    </button>
+  </td>
+</tr>

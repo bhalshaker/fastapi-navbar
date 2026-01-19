@@ -1,0 +1,52 @@
+<div class="modal-dialog shadow-lg">
+  <div class="modal-content">
+    <form
+      hx-post="/reports"
+      hx-encoding="multipart/form-data"
+      hx-target="#report-table-body"
+      hx-swap="beforeend"
+      hx-on::after-request="bootstrap.Modal.getInstance(document.getElementById('modals-here')).hide()"
+    >
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title">
+          <i class="bi bi-cloud-arrow-up me-2"></i>New Definition
+        </h5>
+        <button
+          type="button"
+          class="btn-close btn-close-white"
+          data-bs-dismiss="modal"
+        ></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <label class="form-label fw-bold">Friendly Name</label>
+          <input
+            type="text"
+            name="name"
+            class="form-control"
+            placeholder="e.g. Annual Audit 2026"
+            required
+          />
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-bold">Report File</label>
+          <input type="file" name="file" class="form-control" required />
+          <div class="form-text">
+            Upload the .json or .xml report definition.
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer bg-light">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+          Close
+        </button>
+        <button type="submit" class="btn btn-primary">
+          <span
+            class="htmx-indicator spinner-border spinner-border-sm me-1"
+          ></span>
+          Upload to API
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

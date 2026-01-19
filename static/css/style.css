@@ -1,0 +1,82 @@
+/* static/css/style.css */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@100;200;300;400;500;600;700&display=swap");
+
+:root {
+  --sidebar-width: 280px;
+  --bs-body-font-family: "IBM Plex Sans Arabic", sans-serif !important;
+}
+
+body {
+  font-family: "IBM Plex Sans Arabic", sans-serif !important;
+  background-color: #f8f9fa;
+}
+
+/* Typography Overrides */
+.dropdown-menu,
+.dropdown-item,
+.nav-link,
+.section-header,
+.breadcrumb-item,
+.btn {
+  font-family: "IBM Plex Sans Arabic", sans-serif !important;
+}
+
+#wrapper {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+}
+
+#sidebar {
+  width: var(--sidebar-width);
+  background: #fff;
+  border-inline-end: 1px solid #dee2e6;
+  transition: margin 0.3s;
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;
+}
+
+#sidebar.collapsed {
+  margin-inline-start: calc(var(--sidebar-width) * -1);
+}
+
+.section-header {
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  color: #6c757d;
+  font-size: 0.75rem;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.nav-link {
+  padding: 0.75rem 1.5rem;
+  color: #495057;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-inline-start: 4px solid transparent;
+}
+
+.nav-link.active {
+  background-color: #e7f1ff;
+  color: #0d6efd;
+  border-inline-start-color: #0d6efd;
+  font-weight: 500;
+}
+
+#content {
+  flex: 1;
+  padding: 1.5rem;
+  overflow-x: hidden;
+}
+
+/* RTL icon flip */
+[dir="rtl"] .bi-chevron-down {
+  margin-right: auto;
+  margin-left: 0;
+}

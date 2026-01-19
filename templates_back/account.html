@@ -1,0 +1,40 @@
+{% extends "base.html" %} {% block content %}
+<div class="card border-0 shadow-sm">
+  <div class="card-header bg-white py-3">
+    <h5 class="mb-0 fw-bold">{{ t.links.account }}</h5>
+  </div>
+  <div class="card-body">
+    <ul class="list-group list-group-flush">
+      <li
+        class="list-group-item d-flex justify-content-between align-items-center px-0 py-3"
+      >
+        <div>
+          <h6 class="mb-0">Security Password</h6>
+          <small class="text-muted">Last changed 3 months ago</small>
+        </div>
+        <button class="btn btn-light btn-sm">Update</button>
+      </li>
+      <li
+        class="list-group-item d-flex justify-content-between align-items-center px-0 py-3"
+      >
+        <div>
+          <h6 class="mb-0">Two-Factor Authentication</h6>
+          <small class="text-muted">Enabled via SMS</small>
+        </div>
+        <div class="form-check form-switch">
+          <input class="form-check-input" type="checkbox" checked />
+        </div>
+      </li>
+      <li
+        class="list-group-item d-flex justify-content-between align-items-center px-0 py-3"
+      >
+        <div>
+          <h6 class="mb-0">Subscription Plan</h6>
+          <span class="badge bg-success">Premium</span>
+        </div>
+        <a href="#" class="text-primary text-decoration-none">Manage Billing</a>
+      </li>
+    </ul>
+  </div>
+</div>
+{% endblock %}

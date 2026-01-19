@@ -1,0 +1,50 @@
+<div class="modal fade" id="edit_modal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <form
+        hx-patch="/reportsdefinition/{{ report.report_template_id }}"
+        hx-encoding="multipart/form-data"
+        hx-target="#report-{{ report.report_template_id }}"
+        hx-swap="outerHTML"
+      >
+        <div class="modal-header">
+          <h5 class="modal-title">Edit Definition</h5>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+          ></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <div class="mb-3">
+              <label class="form-label">Template File (.odf)</label>
+              <input type="file" name="file" class="form-control" required />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            data-bs-dismiss="modal"
+          >
+            Cancel
+          </button>
+          <button type="submit" class="btn btn-primary" data-bs-dismiss="modal">
+            Update
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <script>
+    var m = new bootstrap.Modal(document.getElementById("edit_modal"));
+    m.show();
+    document
+      .getElementById("edit_modal")
+      .addEventListener("hidden.bs.modal", function () {
+        this.remove();
+      });
+  </script>
+</div>
